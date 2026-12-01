@@ -10,14 +10,13 @@ authors = [
 ]
 description = "Add custom proxy headers to HTTPS requests in Scrapy"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
-    "scrapy>=2.17.0",
+    "scrapy>=2.20.0",
 ]
 classifiers = [
     "Framework :: Scrapy",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

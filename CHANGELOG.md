@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Security
+
+- Raise the Scrapy minimum from 2.17.0 to 2.20.0 so installs include the fixes for GHSA-fwm7-29m4-rrj9 (FilesPipeline/ImagesPipeline sending S3 traffic over plaintext HTTP), GHSA-q7wc-mr9r-gcjh (link extractors and SitemapSpider following `file://`, `ftp://`, and `s3://` URLs from crawled pages), and CVE-2017-14158 (unbounded in-memory responses). Scrapy 2.20.0 requires Python 3.11+.
+
+
 ## [0.3.0] - 2026-11-16
 
 ### Added

@@ -21,12 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.13"]
-        scrapy: ["2.17.0", "2.19.0", "latest", "master"]
-        exclude:
-          # Scrapy master requires Python >= 3.11.
-          - python: "3.10"
-            scrapy: master
+        python: ["3.11", "3.13"]
+        scrapy: ["2.20.0", "latest", "master"]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,8 +41,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
           case "$SCRAPY" in
-            2.17.0) pip install "Scrapy==2.17.0" ;;
-            2.19.0) pip install "Scrapy==2.19.0" ;;
+            2.20.0) pip install "Scrapy==2.20.0" ;;
             latest) pip install --upgrade Scrapy ;;
             master)
               # Master shares PyPI's version string, so a plain install is skipped.
@@ -55,9 +50,8 @@ jobs:
             *) echo "Unknown Scrapy: $SCRAPY"; exit 1 ;;
           esac
           case "$SCRAPY" in
-            master) export EXPECT_PROXY_HEADERS_MODE=native ;;
             latest) export EXPECT_PROXY_HEADERS_MODE=any ;;
-            *) export EXPECT_PROXY_HEADERS_MODE=legacy ;;
+            *) export EXPECT_PROXY_HEADERS_MODE=native ;;
           esac
           python -c 'import scrapy, scrapy_proxy_headers as s; print(scrapy.__version__, s.PROXY_HEADERS_MODE)'
           pytest -q

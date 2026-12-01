@@ -28,7 +28,7 @@ This extension solves the problem by:
 
 ## Supported Libraries
 
-- **[Scrapy](https://scrapy.org/)** 2.17.0 and newer — legacy path through 2.19.x; native `request.meta["proxy_headers"]` on Scrapy 2.20.0+
+- **[Scrapy](https://scrapy.org/)** 2.20.0 and newer — native `request.meta["proxy_headers"]`
 
 ## Installation
 
@@ -36,10 +36,10 @@ This extension solves the problem by:
 pip install scrapy-proxy-headers
 ```
 
-- Python 3.10+
-- Scrapy 2.17.0+ (no upper cap). Native `proxy_headers` starts at Scrapy 2.20.0.
+- Python 3.11+
+- Scrapy 2.20.0+ (no upper cap).
 
-Scrapy 2.17.0 and 2.18 support Python 3.10 through 3.14. Scrapy 2.19 and 2.20 also list 3.15. Scrapy 2.20.0 and Scrapy master require Python 3.11+.
+Scrapy 2.20.0 and Scrapy master require Python 3.11+.
 
 ## Quick Start
 
@@ -88,7 +88,7 @@ class MySpider(scrapy.Spider):
         self.logger.info(f"Proxy IP: {proxy_ip}")
 ```
 
-Use `async def start()`. Scrapy 2.16 removed `start_requests()`, so a spider that only defines `start_requests()` sends no requests on every Scrapy version this package supports (2.17 and newer).
+Use `async def start()`. Scrapy 2.16 removed `start_requests()`, so a spider that only defines `start_requests()` sends no requests on every Scrapy version this package supports (2.20 and newer).
 
 `X-ProxyMesh-Country` is only honored by some ProxyMesh proxies. See the [X-ProxyMesh-Country header](https://docs.proxymesh.com/article/7-request-response-headers#x-proxymesh-country) docs.
 

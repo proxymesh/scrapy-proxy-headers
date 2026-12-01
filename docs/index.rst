@@ -80,7 +80,7 @@ When you want to make a request with a custom proxy header, instead of using ``r
            self.logger.info(f"Proxy IP: {proxy_ip}")
            yield {"ip": response.json()["ip"], "proxy_ip": proxy_ip}
 
-Use ``async def start()``. Scrapy 2.16 removed ``start_requests()``, so a spider that only defines ``start_requests()`` sends no requests on every Scrapy version this package supports (2.17 and newer).
+Use ``async def start()``. Scrapy 2.16 removed ``start_requests()``, so a spider that only defines ``start_requests()`` sends no requests on every Scrapy version this package supports (2.20 and newer).
 
 ``X-ProxyMesh-Country`` is only honored by some ProxyMesh proxies. See the `ProxyMesh docs <https://docs.proxymesh.com/>`_.
 
@@ -160,7 +160,7 @@ Projects on Scrapy 2.20.0 and newer that only need to *send* those headers can r
 .. _#3329: https://github.com/scrapy/scrapy/issues/3329
 .. _#7888: https://github.com/scrapy/scrapy/pull/7888
 
-Python 3.10+ and Scrapy 2.17.0+ are required. Scrapy 2.20.0 and Scrapy master require Python 3.11+.
+Python 3.11+ and Scrapy 2.20.0+ are required.
 
 Extension Classes
 -----------------
