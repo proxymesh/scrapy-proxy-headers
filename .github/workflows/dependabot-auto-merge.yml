@@ -6,11 +6,14 @@
 # See: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automating-dependabot-with-github-actions
 #
 # All Dependabot version updates (including majors) are auto-approved and auto-merged.
+# Triggered by pull_request, so fork PRs get a read-only token and no secrets.
+# Dependabot PRs that change workflow files (GitHub Actions bumps) may still need a
+# manual merge, because GITHUB_TOKEN cannot merge workflow changes.
 
 name: dependabot-auto-merge
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 permissions:
